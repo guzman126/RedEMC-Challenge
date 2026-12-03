@@ -1,26 +1,33 @@
 # Uso de IA en RedEMC-Challenge
 
-## Herramientas y decisiones
+## Herramientas utilizadas
 
-Usé ChatGPT para interpretar la consigna y discutir la arquitectura. Su primera propuesta separaba Services y Repositories. Elegí un MVC ligero porque para registrar y listar personas me alcanzaba con un controlador, un modelo y un validador, y ya tenía experiencia trabajando con MVC.
+Durante el desarrollo utilicé ChatGPT y Codex como herramientas de apoyo.
 
-ChatGPT me ayudó a diseñar la tabla y a generar el código del backend PHP. Escribí y ejecuté el esquema SQL, incorporé el código PHP manualmente y probé el endpoint desde la terminal. Usé Codex para configurar Docker e implementar el maquetado, la integración Ajax y la paginación. Al probar el listado detecté un salto visual entre páginas. Pedí que las filas anteriores siguieran visibles mientras llegaba la respuesta y verifiqué la corrección.
+Usé ChatGPT principalmente para analizar la consigna, discutir alternativas de arquitectura, diseñar la base de datos y resolver dudas técnicas durante la implementación del backend. Incorporé manualmente el código PHP y fui verificando cada componente mediante pruebas desde la terminal.
 
-En Safari, los campos inválidos tenían el borde rojo, pero algunos mensajes quedaban ocultos. Con ayuda de ChatGPT inspeccioné el DOM y el estilo calculado. El texto estaba presente y tenía `display: none`. Probé `d-block` en la consola antes de pedirle a Codex que incorporara el cambio. Después lo verifiqué en Safari y Chrome.
+Utilicé Codex para configurar el entorno Docker, implementar el maquetado inicial, integrar el formulario mediante Ajax, desarrollar la paginación y realizar una auditoría del proyecto. Complementé su trabajo con modificaciones visuales propias y pruebas manuales de las funcionalidades.
 
-Revisé con ChatGPT los seis hallazgos de la auditoría de Codex. Elegí corregir cuatro: instalación desde cero, nombres Unicode, disponibilidad de JavaScript y truncamiento de campos. Postergué dos mejoras opcionales de experiencia de usuario. Hice personalmente el despliegue en Railway con asistencia de ChatGPT: conecté GitHub, inicialicé MySQL, limité la cuenta de la aplicación a lectura e inserción sobre la tabla y verifiqué los 15 casos de producción.
+También utilicé ChatGPT como apoyo durante el despliegue en Railway, que realicé personalmente desde el dashboard y la terminal.
 
 ## Prompts clave
 
-Seleccioné estos fragmentos textuales de mis pedidos a Codex:
+Estos son algunos fragmentos de los prompts que preparé con asistencia de ChatGPT y utilicé en Codex:
 
-- **Integración Ajax.** «Ejecutar loadPersons(1) para consultar nuevamente los registros desde MySQL.» Definí cómo debía aparecer el alta en el listado.
-- **Auditoría.** «No implementes ninguna corrección hasta que yo revise los hallazgos y decida cuáles aplicar.» Esto me permitió evaluar el impacto de cada propuesta antes de modificar el proyecto.
-- **Compatibilidad con Safari.** «Esto confirma que las validaciones funcionan y que los mensajes se generan correctamente. El problema está en su visualización.» Compartí el diagnóstico que había comprobado en DevTools para acotar la corrección.
+- **Integración Ajax:** «Ejecutar loadPersons(1) para consultar nuevamente los registros desde MySQL.» El objetivo era mantener el listado sincronizado con la base de datos sin recargar la página.
+- **Auditoría:** «No implementes ninguna corrección hasta que yo revise los hallazgos y decida cuáles aplicar.» Busqué evaluar las propuestas antes de introducir cambios innecesarios.
+- **Compatibilidad con Safari:** «Esto confirma que las validaciones funcionan y que los mensajes se generan correctamente. El problema está en su visualización.» Este diagnóstico permitió acotar la corrección al comportamiento visual del formulario.
 
-## Aprendizaje personal pendiente de confirmación
+## Propuestas rechazadas o corregidas
 
-Antes de entregar, elegiré la opción que refleje mi experiencia y la redactaré con mis palabras:
+Inicialmente, ChatGPT propuso una arquitectura que incluía capas de Services y Repositories. Decidí no utilizarlas porque, considerando el alcance del proyecto y mi experiencia previa trabajando con MVC, entendí que agregar esas capas introduciría complejidad innecesaria.
 
-- Cómo distinguir un error de validación de un problema de CSS comprobando el texto del DOM y el estilo calculado en Safari.
-- Cómo distinguir los permisos necesarios para crear el esquema de los que necesita el formulario en producción, al comprobar que `SELECT` e `INSERT` alcanzaban para listar y registrar personas.
+Durante las pruebas también detecté un salto visual al cambiar de página. Solicité mantener los registros anteriores visibles hasta recibir la nueva respuesta Ajax.
+
+Otro problema apareció en Safari, donde algunos mensajes de validación permanecían ocultos. Inspeccioné el DOM y comprobé desde la consola que agregar la clase `d-block` solucionaba el problema antes de solicitar su implementación definitiva.
+
+## Aprendizaje
+
+El desafío me permitió profundizar en la implementación de una arquitectura MVC con PHP nativo, entendiendo mejor algunas responsabilidades que habitualmente resuelve un framework.
+
+También pude profundizar en el proceso de despliegue de una aplicación en Railway, particularmente en la comunicación mediante una red privada entre servicios, la configuración de variables de entorno y la creación de usuarios de base de datos con los permisos estrictamente necesarios para el funcionamiento de la aplicación.
