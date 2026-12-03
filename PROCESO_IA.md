@@ -12,7 +12,13 @@ Las restricciones de permisos impidieron que Codex iniciara los contenedores des
 
 ChatGPT me asistió en el diseño de la tabla `persons`, sus tipos de datos, índices y restricciones. Escribí y ejecuté manualmente `schema.sql`. Probé las restricciones de unicidad, los múltiples valores `NULL`, la fecha automática y el ordenamiento de los registros. Finalmente, ejecuté un rollback para no conservar los datos de prueba.
 
-Utilicé Codex como apoyo para el maquetado inicial del frontend.
+Utilicé Codex como apoyo para el maquetado inicial del frontend. Incorporé el logo de RedEMC y realicé mis propios ajustes visuales.
+
+ChatGPT me asistió en el diseño y la generación del código de `Database.php`, `Person.php`, `PersonValidator.php`, `PersonController.php` y `public/api/persons.php`. Incorporé el código manualmente y verifiqué cada componente desde la terminal. Las pruebas de integración utilizaron transacciones y rollback para evitar conservar registros temporales. Verifiqué el endpoint con curl y obtuve las respuestas HTTP 200, 201, 400, 405, 409, 415 y 422.
+
+Discutí con ChatGPT las diferencias entre el enrutamiento de Yii2 y el punto de entrada HTTP en PHP nativo. ChatGPT también me asistió en la implementación de `validation.js`. Probé personalmente 11 casos desde la consola del navegador.
+
+ChatGPT me asistió en el diseño de la integración Ajax y utilicé Codex para implementarla.
 
 ## Propuesta revisada
 
@@ -20,7 +26,7 @@ ChatGPT propuso inicialmente una arquitectura con Services y Repositories indepe
 
 ## Prompts clave
 
-Pendiente de seleccionar dos o tres prompts reales del desarrollo.
+El pedido de P07 para conectar el formulario y el listado con jQuery y Ajax es candidato. La selección definitiva de prompts queda pendiente.
 
 ## Aprendizajes
 

@@ -9,8 +9,8 @@
     <link rel="stylesheet" href="/assets/css/styles.css">
     <script defer src="https://code.jquery.com/jquery-3.7.1.min.js"
             integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-    <script src="/assets/js/validation.js"></script>
-    <script src="/assets/js/app.js"></script>
+    <script defer src="/assets/js/validation.js"></script>
+    <script defer src="/assets/js/app.js"></script>
 </head>
 <body>
 <header class="site-header">
@@ -26,7 +26,7 @@
             <div class="panel p-3 p-sm-4">
                 <h2 id="form-title">Nueva persona</h2>
                 <p class="form-text mb-4">Los campos con asterisco (*) son obligatorios.</p>
-                <form id="person-form">
+                <form id="person-form" method="post" action="/api/persons.php" novalidate>
                     <div class="mb-3">
                         <label class="form-label" for="name">Nombre <span aria-hidden="true">*</span></label>
                         <input class="form-control" id="name" name="name" type="text" autocomplete="name"
@@ -41,11 +41,11 @@
                     </div>
                     <div class="mb-4">
                         <label class="form-label" for="phone">Teléfono <span class="optional">(opcional)</span></label>
-                        <input type="tel" class="form-control" id="phone" name="phone" inputmode="numeric" placeholder="097680102" aria-describedby="phone-error">
-                        <div id="phone-help" class="form-text">Hasta 9 dígitos, sin espacios ni guiones.</div>
+                        <input type="tel" class="form-control" id="phone" name="phone" inputmode="numeric" placeholder="097680102" aria-describedby="phone-help phone-error">
+                        <div id="phone-help" class="form-text">Si ingresás un teléfono, debe tener exactamente 9 dígitos, comenzar con 09 y escribirse sin espacios ni guiones.</div>
                         <div id="phone-error" class="invalid-feedback"></div>
                     </div>
-                    <button id="submit-button" class="btn btn-primary w-100" type="button">Registrar persona</button>
+                    <button id="submit-button" class="btn btn-primary w-100" type="submit">Registrar persona</button>
                     <div id="form-message" role="status" aria-live="polite"></div>
                 </form>
             </div>
