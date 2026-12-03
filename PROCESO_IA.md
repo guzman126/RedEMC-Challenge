@@ -6,7 +6,7 @@ Borrador en desarrollo.
 
 Utilicé ChatGPT para analizar los requerimientos, delimitar el alcance del desafío, discutir la arquitectura y definir la estructura inicial del proyecto.
 
-Estoy utilizando Codex para inicializar la estructura del proyecto y configurar el repositorio.
+Utilicé Codex para inicializar la estructura del proyecto, configurar el repositorio, diagnosticar el entorno local y configurar Docker y Docker Compose.
 
 ## Propuesta revisada
 
