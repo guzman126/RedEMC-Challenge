@@ -1,27 +1,24 @@
 :root {
-    --ink: #162d49;
-    --muted: #506178;
-    --line: #d8e1eb;
-    --blue: #17539b;
+    --ink: #243735;
+    --muted: #52645f;
+    --line: #d7e2de;
+    --accent: #106d62;
 }
 
 body {
-    background: #f4f7fb;
+    background: #f3f6f4;
     color: var(--ink);
 }
 
 .site-header {
-    background: #173859;
-    color: white;
+    background: white;
+    border-bottom: 1px solid var(--line);
     font-size: 1.25rem;
 }
 
 .site-logo {
     width: 8rem;
     height: auto;
-    background: white;
-    padding: .25rem;
-    border-radius: .25rem;
 }
 
 h1 {
@@ -53,18 +50,27 @@ h2 {
 }
 
 .form-control {
-    border-color: #8393a7;
+    border-color: #788c85;
 }
 
 .btn-primary {
-    --bs-btn-bg: var(--blue);
-    --bs-btn-border-color: var(--blue);
-    --bs-btn-hover-bg: #103e77;
+    --bs-btn-bg: var(--accent);
+    --bs-btn-border-color: var(--accent);
+    --bs-btn-hover-bg: #0c594f;
+    --bs-btn-hover-border-color: var(--bs-btn-hover-bg);
+    --bs-btn-active-bg: #094a42;
+    --bs-btn-active-border-color: var(--bs-btn-active-bg);
+    --bs-btn-focus-shadow-rgb: 16, 109, 98;
 }
 
 .form-control:focus-visible, .btn:focus-visible, .page-link:focus-visible {
-    outline: 3px solid var(--blue);
+    outline: 3px solid var(--accent);
     outline-offset: 3px;
+}
+
+.form-control:focus {
+    border-color: var(--accent);
+    box-shadow: none;
 }
 
 #form-message:not(:empty) {
@@ -72,8 +78,8 @@ h2 {
 }
 
 .count {
-    background: #ebf2fa;
-    color: #274d76;
+    background: #e2f3ee;
+    color: #155c51;
     border-radius: 1rem;
     padding: .25rem .75rem;
     font-size: .875rem;
@@ -86,7 +92,7 @@ h2 {
 
 .list-head {
     display: none;
-    background: #f5f8fb;
+    background: #f4f8f6;
     color: var(--muted);
     font-size: .875rem;
     font-weight: 600;
