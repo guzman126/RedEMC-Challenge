@@ -1,53 +1,26 @@
 # Uso de IA en RedEMC-Challenge
 
-Borrador en desarrollo.
+## Herramientas y decisiones
 
-## Herramientas utilizadas
+Usé ChatGPT para interpretar la consigna y discutir la arquitectura. Su primera propuesta separaba Services y Repositories. Elegí un MVC ligero porque para registrar y listar personas me alcanzaba con un controlador, un modelo y un validador, y ya tenía experiencia trabajando con MVC.
 
-Utilicé ChatGPT para analizar los requerimientos, delimitar el alcance del desafío, discutir la arquitectura y definir la estructura inicial del proyecto.
+ChatGPT me ayudó a diseñar la tabla y a generar el código del backend PHP. Escribí y ejecuté el esquema SQL, incorporé el código PHP manualmente y probé el endpoint desde la terminal. Usé Codex para configurar Docker e implementar el maquetado, la integración Ajax y la paginación. Al probar el listado detecté un salto visual entre páginas. Pedí que las filas anteriores siguieran visibles mientras llegaba la respuesta y verifiqué la corrección.
 
-Utilicé Codex para inicializar la estructura del proyecto, configurar el repositorio, diagnosticar el entorno local y configurar Docker y Docker Compose.
+En Safari, los campos inválidos tenían el borde rojo, pero algunos mensajes quedaban ocultos. Con ayuda de ChatGPT inspeccioné el DOM y el estilo calculado. El texto estaba presente y tenía `display: none`. Probé `d-block` en la consola antes de pedirle a Codex que incorporara el cambio. Después lo verifiqué en Safari y Chrome.
 
-Las restricciones de permisos impidieron que Codex iniciara los contenedores desde su entorno. Ejecuté los comandos manualmente y verifiqué el funcionamiento de Apache, las extensiones PHP, la protección de las rutas privadas y la conexión PDO a MySQL.
-
-ChatGPT me asistió en el diseño de la tabla `persons`, sus tipos de datos, índices y restricciones. Escribí y ejecuté manualmente `schema.sql`. Probé las restricciones de unicidad, los múltiples valores `NULL`, la fecha automática y el ordenamiento de los registros. Finalmente, ejecuté un rollback para no conservar los datos de prueba.
-
-Utilicé Codex como apoyo para el maquetado inicial del frontend. Incorporé el logo de RedEMC y realicé mis propios ajustes visuales.
-
-ChatGPT me asistió en el diseño y la generación del código de `Database.php`, `Person.php`, `PersonValidator.php`, `PersonController.php` y `public/api/persons.php`. Incorporé el código manualmente y verifiqué cada componente desde la terminal. Las pruebas de integración utilizaron transacciones y rollback para evitar conservar registros temporales. Verifiqué el endpoint con curl y obtuve las respuestas HTTP 200, 201, 400, 405, 409, 415 y 422.
-
-Discutí con ChatGPT las diferencias entre el enrutamiento de Yii2 y el punto de entrada HTTP en PHP nativo. ChatGPT también me asistió en la implementación de `validation.js`. Probé personalmente 11 casos desde la consola del navegador.
-
-ChatGPT me asistió en el diseño de la integración Ajax y utilicé Codex para implementarla. Verifiqué personalmente desde un navegador real los 14 casos de prueba de integración del formulario de P07. Todos funcionaron correctamente.
-
-ChatGPT me asistió en la definición del comportamiento y la estrategia de paginación. Utilicé Codex para implementar los controles en el frontend reutilizando la paginación del backend.
-
-Verifiqué satisfactoriamente los 12 casos de prueba de paginación. Durante las pruebas manuales detecté un salto visual al cambiar de página. Le pedí a Codex que mantuviera visibles los registros anteriores hasta recibir la nueva respuesta Ajax y verifiqué la corrección.
-
-Codex realizó una auditoría integral previa al despliegue y detectó seis hallazgos. Los revisé con asistencia de ChatGPT y decidí corregir cuatro: la instalación desde cero, los nombres Unicode, la disponibilidad de JavaScript y el truncamiento de datos en el formulario. Postergué dos mejoras opcionales de experiencia de usuario para evitar ampliar el alcance del desafío. Utilicé Codex para implementar las cuatro correcciones seleccionadas.
-
-Verifiqué satisfactoriamente las pruebas de longitud, nombres con tildes y ñ, envío mediante Enter, protección con JavaScript deshabilitado y los 13 casos de regresión posteriores a las correcciones de la auditoría.
-
-Durante las pruebas manuales en Safari vi los indicadores de los campos inválidos, pero algunos mensajes permanecían ocultos. Con asistencia de ChatGPT inspeccioné el contenido de los elementos y sus propiedades CSS en las herramientas de desarrollador. Los mensajes tenían el texto correcto y algunos tenían `display: none`. Desde la consola de Safari les agregué la clase `d-block` y confirmé que se mostraban. Utilicé Codex para incorporar la corrección de forma permanente.
-
-## Cierre de P09 y P10
-
-Probé el formulario en Chrome y Safari con la corrección de `d-block` incorporada. En ambos navegadores los mensajes de validación se mostraron correctamente. También verifiqué la adaptación de la interfaz a distintos anchos de pantalla y la navegación mediante teclado. Firefox quedó sin probar porque no lo tenía instalado.
-
-Para verificar la instalación desde cero, construí y ejecuté una instancia Docker independiente con un proyecto Compose temporal. Otro proyecto local ocupaba el puerto 8081, así que usé el 8095 para la instancia temporal. Con `docker inspect` confirmé que la lista de montajes del contenedor web era `[]` y que la imagen funcionaba sin bind mounts.
-
-Inicialicé una base nueva de MySQL 8.4 aplicando `database/schema.sql` con el usuario de aplicación. El endpoint respondió HTTP 200 con JSON válido, cero registros y un tamaño de página de 8. Registré una persona desde el navegador y comprobé que seguía en el listado después de refrescar la página. Al terminar, eliminé los contenedores, el volumen y la red del proyecto temporal y verifiqué que el entorno original seguía intacto.
-
-Completé satisfactoriamente las 13 verificaciones finales previstas para P09/P10. AUD-05 y AUD-06 siguen postergados. El borrador queda abierto para registrar el despliegue en Railway.
-
-## Propuesta revisada
-
-ChatGPT propuso inicialmente una arquitectura con Services y Repositories independientes. Cuestioné esa propuesta y elegí un MVC ligero porque me pareció más proporcional al alcance del desafío y ya tenía experiencia trabajando con MVC.
+Revisé con ChatGPT los seis hallazgos de la auditoría de Codex. Elegí corregir cuatro: instalación desde cero, nombres Unicode, disponibilidad de JavaScript y truncamiento de campos. Postergué dos mejoras opcionales de experiencia de usuario. Hice personalmente el despliegue en Railway con asistencia de ChatGPT: conecté GitHub, inicialicé MySQL, limité la cuenta de la aplicación a lectura e inserción sobre la tabla y verifiqué los 15 casos de producción.
 
 ## Prompts clave
 
-El pedido de P07 para conectar el formulario y el listado con jQuery y Ajax es candidato. La selección definitiva de prompts queda pendiente.
+Seleccioné estos fragmentos textuales de mis pedidos a Codex:
 
-## Aprendizajes
+- **Integración Ajax.** «Ejecutar loadPersons(1) para consultar nuevamente los registros desde MySQL.» Definí cómo debía aparecer el alta en el listado.
+- **Auditoría.** «No implementes ninguna corrección hasta que yo revise los hallazgos y decida cuáles aplicar.» Esto me permitió evaluar el impacto de cada propuesta antes de modificar el proyecto.
+- **Compatibilidad con Safari.** «Esto confirma que las validaciones funcionan y que los mensajes se generan correctamente. El problema está en su visualización.» Compartí el diagnóstico que había comprobado en DevTools para acotar la corrección.
 
-Pendiente de completar a partir de la experiencia durante la prueba.
+## Aprendizaje personal pendiente de confirmación
+
+Antes de entregar, elegiré la opción que refleje mi experiencia y la redactaré con mis palabras:
+
+- Cómo distinguir un error de validación de un problema de CSS comprobando el texto del DOM y el estilo calculado en Safari.
+- Cómo distinguir los permisos necesarios para crear el esquema de los que necesita el formulario en producción, al comprobar que `SELECT` e `INSERT` alcanzaban para listar y registrar personas.

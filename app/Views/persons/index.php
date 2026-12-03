@@ -25,7 +25,8 @@
         <section class="col-12 col-lg-4" aria-labelledby="form-title">
             <div class="panel p-3 p-sm-4">
                 <h2 id="form-title">Nueva persona</h2>
-                <p class="form-text mb-4">Los campos con asterisco (*) son obligatorios.</p>
+                <p class="form-text mb-1">Los campos con asterisco (*) son obligatorios.</p>
+                <p class="form-text mb-4">Aplicación de demostración. Utilizá únicamente datos ficticios, ya que los registros son visibles públicamente.</p>
                 <form id="person-form" method="post" action="/api/persons.php" novalidate>
                     <div class="mb-3">
                         <label class="form-label" for="name">Nombre <span aria-hidden="true">*</span></label>
