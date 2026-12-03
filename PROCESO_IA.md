@@ -18,7 +18,9 @@ ChatGPT me asistió en el diseño y la generación del código de `Database.php`
 
 Discutí con ChatGPT las diferencias entre el enrutamiento de Yii2 y el punto de entrada HTTP en PHP nativo. ChatGPT también me asistió en la implementación de `validation.js`. Probé personalmente 11 casos desde la consola del navegador.
 
-ChatGPT me asistió en el diseño de la integración Ajax y utilicé Codex para implementarla.
+ChatGPT me asistió en el diseño de la integración Ajax y utilicé Codex para implementarla. Verifiqué personalmente desde un navegador real los 14 casos de prueba de integración del formulario de P07. Todos funcionaron correctamente.
+
+ChatGPT me asistió en la definición del comportamiento y la estrategia de paginación. Utilicé Codex para implementar los controles en el frontend reutilizando la paginación del backend.
 
 ## Propuesta revisada
 

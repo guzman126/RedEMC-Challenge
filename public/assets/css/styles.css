@@ -116,6 +116,14 @@ h2 {
     text-align: center;
 }
 
+.pagination {
+    --bs-pagination-color: var(--accent);
+    --bs-pagination-hover-color: var(--accent);
+    --bs-pagination-focus-color: var(--accent);
+    --bs-pagination-active-bg: var(--accent);
+    --bs-pagination-active-border-color: var(--accent);
+}
+
 .list-state[data-state="error"] {
     color: #922635;
 }

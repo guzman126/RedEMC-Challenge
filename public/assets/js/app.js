@@ -8,6 +8,7 @@ $(function () {
     const buttonText = $button.text();
     const $message = $('#form-message');
     const $list = $('#persons-list');
+    const $pagination = $('#pagination');
     const template = document.getElementById('person-record');
     const dateFormatter = new Intl.DateTimeFormat('es-UY', {
         timeZone: 'America/Montevideo',
@@ -75,6 +76,53 @@ $(function () {
         setListState(persons.length ? null : 'empty');
     }
 
+    function renderPagination({ page, totalPages }) {
+        const $items = $pagination.find('ul').empty();
+        $pagination.prop('hidden', totalPages <= 1);
+        if (totalPages <= 1) return;
+
+        function addButton(text, target, label, current = false) {
+            const disabled = current || target < 1 || target > totalPages;
+            const $item = $('<li>').addClass('page-item').appendTo($items);
+            const $button = $('<button>', { type: 'button', class: 'page-link' })
+                .attr('aria-label', label).text(text).appendTo($item);
+
+            if (current) {
+                $item.addClass('active');
+                $button.attr('aria-current', 'page');
+            }
+            if (disabled) {
+                // Bootstrap usa disabled en el elemento de lista para los límites.
+                if (!current) $item.addClass('disabled');
+                $button.prop('disabled', true);
+            } else {
+                $button.attr('data-page', target);
+            }
+        }
+
+        addButton('Anterior', page - 1, 'Página anterior');
+        const pages = new Set([1]);
+        for (let number = Math.max(1, page - 1); number <= Math.min(totalPages, page + 1); number++) {
+            pages.add(number);
+        }
+        pages.add(totalPages);
+
+        let previous = 0;
+        for (const number of pages) {
+            if (number - previous > 1) {
+                $('<li>', { class: 'page-item disabled', 'aria-hidden': 'true' })
+                    .append($('<span>', { class: 'page-link' }).text('…')).appendTo($items);
+            }
+            addButton(number, number, 'Página ' + number, number === page);
+            previous = number;
+        }
+        addButton('Siguiente', page + 1, 'Página siguiente');
+    }
+
+    $pagination.on('click', 'button[data-page]:enabled', function () {
+        if (!listRequest) loadPersons(Number(this.dataset.page));
+    });
+
     function loadPersons(page = 1) {
         // Invalidar la referencia antes de abortar: abort() ejecuta callbacks.
         const previous = listRequest;
@@ -82,7 +130,9 @@ $(function () {
         if (previous) previous.abort();
 
         $list.attr('aria-busy', 'true');
-        setListState('loading');
+        $pagination.find('button[data-page]').prop('disabled', true).parent().addClass('disabled');
+        const hasRecords = $list.children('.person-record').length > 0;
+        setListState(hasRecords ? null : 'loading');
         const request = $.ajax({ url: API_URL, method: 'GET', data: { page }, dataType: 'json' });
         listRequest = request;
         request.done(function (response) {
@@ -90,8 +140,11 @@ $(function () {
             renderPersons(response.data);
             const total = response.pagination.total;
             $('#persons-count').text(total + (total === 1 ? ' persona' : ' personas'));
+            renderPagination(response.pagination);
         }).fail(function () {
-            if (request === listRequest) setListState('error');
+            if (request !== listRequest) return;
+            $pagination.prop('hidden', true);
+            setListState('error');
         }).always(function () {
             if (request === listRequest) {
                 listRequest = null;
