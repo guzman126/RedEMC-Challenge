@@ -1,5 +1,7 @@
-$(function () {
+window.jQuery?.(function () {
     'use strict';
+
+    if (typeof validatePerson !== 'function') return;
 
     const API_URL = '/api/persons.php';
     const $form = $('#person-form');
@@ -20,7 +22,9 @@ $(function () {
 
     function clearErrors() {
         $fields.removeClass('is-invalid').removeAttr('aria-invalid');
-        $form.find('.invalid-feedback').text('');
+        $form.find('.invalid-feedback')
+            .removeClass('d-block')
+            .text('');
     }
 
     function showErrors(errors) {
@@ -28,7 +32,9 @@ $(function () {
             const message = errors[this.name];
             if (message) {
                 $(this).addClass('is-invalid').attr('aria-invalid', 'true');
-                $('#' + this.id + '-error').text(message);
+                $('#' + this.id + '-error')
+                    .text(message)
+                    .addClass('d-block');
             }
         });
         $fields.filter('.is-invalid').first().trigger('focus');
@@ -191,4 +197,6 @@ $(function () {
     });
 
     loadPersons(1);
+    clearMessage();
+    $button.prop('disabled', false);
 });

@@ -6,7 +6,7 @@ namespace App\Validators;
 
 final class PersonValidator
 {
-    private const NAME_PATTERN = '/\A[\p{L} ]+\z/u';
+    private const NAME_PATTERN = '/\A(?:\p{L}\p{M}*| )+\z/u';
 
     private const EMAIL_PATTERN =
         '~\A(?=[^@]{1,64}@)[a-z0-9!#$%&\x27*+/=?^_`{|}\x7e-]+(?:\.[a-z0-9!#$%&\x27*+/=?^_`{|}\x7e-]+)*@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}\z~i';

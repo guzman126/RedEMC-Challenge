@@ -22,6 +22,14 @@ ChatGPT me asistió en el diseño de la integración Ajax y utilicé Codex para 
 
 ChatGPT me asistió en la definición del comportamiento y la estrategia de paginación. Utilicé Codex para implementar los controles en el frontend reutilizando la paginación del backend.
 
+Verifiqué satisfactoriamente los 12 casos de prueba de paginación. Durante las pruebas manuales detecté un salto visual al cambiar de página. Le pedí a Codex que mantuviera visibles los registros anteriores hasta recibir la nueva respuesta Ajax y verifiqué la corrección.
+
+Codex realizó una auditoría integral previa al despliegue y detectó seis hallazgos. Los revisé con asistencia de ChatGPT y decidí corregir cuatro: la instalación desde cero, los nombres Unicode, la disponibilidad de JavaScript y el truncamiento de datos en el formulario. Postergué dos mejoras opcionales de experiencia de usuario para evitar ampliar el alcance del desafío. Utilicé Codex para implementar las cuatro correcciones seleccionadas.
+
+Verifiqué satisfactoriamente las pruebas de longitud, nombres con tildes y ñ, envío mediante Enter, protección con JavaScript deshabilitado y los 13 casos de regresión posteriores a las correcciones de la auditoría.
+
+Durante las pruebas manuales en Safari vi los indicadores de los campos inválidos, pero algunos mensajes permanecían ocultos. Con asistencia de ChatGPT inspeccioné el contenido de los elementos y sus propiedades CSS en las herramientas de desarrollador. Los mensajes tenían el texto correcto y algunos tenían `display: none`. Desde la consola de Safari les agregué la clase `d-block` y confirmé que se mostraban. Utilicé Codex para incorporar la corrección de forma permanente.
+
 ## Propuesta revisada
 
 ChatGPT propuso inicialmente una arquitectura con Services y Repositories independientes. Cuestioné esa propuesta y elegí un MVC ligero porque me pareció más proporcional al alcance del desafío y ya tenía experiencia trabajando con MVC.

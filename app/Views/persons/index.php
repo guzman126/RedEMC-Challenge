@@ -30,13 +30,13 @@
                     <div class="mb-3">
                         <label class="form-label" for="name">Nombre <span aria-hidden="true">*</span></label>
                         <input class="form-control" id="name" name="name" type="text" autocomplete="name"
-                               maxlength="150" required aria-describedby="name-error">
+                               required aria-describedby="name-error">
                         <div id="name-error" class="invalid-feedback"></div>
                     </div>
                     <div class="mb-3">
                         <label class="form-label" for="email">Email <span aria-hidden="true">*</span></label>
                         <input class="form-control" id="email" name="email" type="email" autocomplete="email"
-                               maxlength="254" required aria-describedby="email-error">
+                               required aria-describedby="email-error">
                         <div id="email-error" class="invalid-feedback"></div>
                     </div>
                     <div class="mb-4">
@@ -45,8 +45,8 @@
                         <div id="phone-help" class="form-text">Si ingresás un teléfono, debe tener exactamente 9 dígitos, comenzar con 09 y escribirse sin espacios ni guiones.</div>
                         <div id="phone-error" class="invalid-feedback"></div>
                     </div>
-                    <button id="submit-button" class="btn btn-primary w-100" type="submit">Registrar persona</button>
-                    <div id="form-message" role="status" aria-live="polite"></div>
+                    <button id="submit-button" class="btn btn-primary w-100" type="submit" disabled>Registrar persona</button>
+                    <div id="form-message" role="status" aria-live="polite">Para registrar personas se necesita JavaScript. Si el formulario sigue deshabilitado, verificá que esté activado y recargá la página.</div>
                 </form>
             </div>
         </section>

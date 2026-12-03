@@ -14,8 +14,26 @@ En una copia nueva, ejecutá `cp .env.example .env`. En ese archivo, asigná dos
 
 ```sh
 docker compose build
-docker compose up -d
+docker compose up -d --wait
 docker compose ps
+```
+
+Con MySQL saludable, creá la tabla desde la raíz del repositorio. El cliente usa la cuenta de aplicación y las variables del contenedor. La redirección lee el esquema desde tu copia local.
+
+```sh
+docker compose exec -T db sh -c 'MYSQL_PWD="$MYSQL_PASSWORD" exec mysql --user="$MYSQL_USER" --database="$MYSQL_DATABASE"' < database/schema.sql
+```
+
+Verificá el listado antes de registrar a la primera persona.
+
+```sh
+curl -i 'http://127.0.0.1:8080/api/persons.php?page=1'
+```
+
+Con una base recién inicializada, el endpoint responde con HTTP 200 y este cuerpo JSON:
+
+```json
+{"success":true,"data":[],"pagination":{"page":1,"pageSize":8,"total":0,"totalPages":1}}
 ```
 
 Abrí [la aplicación local](http://127.0.0.1:8080/). Apache sirve `public/`. Los cambios locales en `app/` y `public/` se reflejan en el contenedor.
