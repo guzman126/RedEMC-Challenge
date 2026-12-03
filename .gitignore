@@ -1,0 +1,46 @@
+# Entorno y credenciales
+.env
+.env.*
+!.env.example
+auth.json
+.my.cnf
+*.key
+*.p12
+*.pfx
+
+# macOS
+.DS_Store
+._*
+.Spotlight-V100/
+.Trashes/
+
+# IDEs y editores
+.idea/
+.vscode/
+*.iml
+
+# Logs y temporales
+*.log
+logs/
+tmp/
+*.tmp
+*.swp
+*~
+
+# Dependencias
+vendor/
+node_modules/
+
+# Resultados de pruebas
+.phpunit.cache/
+.phpunit.result.cache
+coverage/
+test-results/
+
+# Respaldos locales de bases de datos
+backups/
+*.dump
+*.sql.gz
+*.sql.bak
+*.backup.sql
+*.dump.sql
