@@ -30,6 +30,16 @@ Verifiqué satisfactoriamente las pruebas de longitud, nombres con tildes y ñ, 
 
 Durante las pruebas manuales en Safari vi los indicadores de los campos inválidos, pero algunos mensajes permanecían ocultos. Con asistencia de ChatGPT inspeccioné el contenido de los elementos y sus propiedades CSS en las herramientas de desarrollador. Los mensajes tenían el texto correcto y algunos tenían `display: none`. Desde la consola de Safari les agregué la clase `d-block` y confirmé que se mostraban. Utilicé Codex para incorporar la corrección de forma permanente.
 
+## Cierre de P09 y P10
+
+Probé el formulario en Chrome y Safari con la corrección de `d-block` incorporada. En ambos navegadores los mensajes de validación se mostraron correctamente. También verifiqué la adaptación de la interfaz a distintos anchos de pantalla y la navegación mediante teclado. Firefox quedó sin probar porque no lo tenía instalado.
+
+Para verificar la instalación desde cero, construí y ejecuté una instancia Docker independiente con un proyecto Compose temporal. Otro proyecto local ocupaba el puerto 8081, así que usé el 8095 para la instancia temporal. Con `docker inspect` confirmé que la lista de montajes del contenedor web era `[]` y que la imagen funcionaba sin bind mounts.
+
+Inicialicé una base nueva de MySQL 8.4 aplicando `database/schema.sql` con el usuario de aplicación. El endpoint respondió HTTP 200 con JSON válido, cero registros y un tamaño de página de 8. Registré una persona desde el navegador y comprobé que seguía en el listado después de refrescar la página. Al terminar, eliminé los contenedores, el volumen y la red del proyecto temporal y verifiqué que el entorno original seguía intacto.
+
+Completé satisfactoriamente las 13 verificaciones finales previstas para P09/P10. AUD-05 y AUD-06 siguen postergados. El borrador queda abierto para registrar el despliegue en Railway.
+
 ## Propuesta revisada
 
 ChatGPT propuso inicialmente una arquitectura con Services y Repositories independientes. Cuestioné esa propuesta y elegí un MVC ligero porque me pareció más proporcional al alcance del desafío y ya tenía experiencia trabajando con MVC.
